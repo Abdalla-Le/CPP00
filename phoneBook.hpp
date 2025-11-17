@@ -1,6 +1,7 @@
 #ifndef	PHONEBOOK_HPP
 #define PHONEBOOK_HPP
 
+#include "contact.hpp"
 #include <iostream>
 #include <string>
 
@@ -8,38 +9,21 @@
 class PhoneBook {
 
 public:
-	PhoneBook(); // construtor
-	void printar();
 
+	PhoneBook(); // construtor
 	~PhoneBook(); //destrutor
 
+	void addContact();
+	void searchContact();
+
+
 private:
-	std::string nome;
+	Contact contacts[8];
+	int index;
 };
 
 
-class Contact {
 
-private:
-	std::string firstName;
-	std::string lastName;
-	std::string nickname;
-	std::string phoneNumber;
-	std::string darkestSecret;
-
-public:
-	Contact();
-	~Contact();
-
-	std::string get_firstName();
-	std::string get_lastName();
-	std::string get_nickname();
-	std::string get_phoneNumber();
-	std::string get_darkestSecret();
-
-	void fillContact();
-
-};
 
 //getter e setter
 
