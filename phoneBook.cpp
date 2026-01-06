@@ -16,15 +16,38 @@ void PhoneBook::addContact()
 	if (index >= 8)
 		index = 0;
 }
+//função que corta, mas não alinha
+//.size() retorna o tamanho da string
+//.substr(0, 9) retorna os primeiros 9 caracteres da string
+static std::string formatField(std::string str)
+{
+	if (str.size() > 10)
+		return str.substr(0, 9) + ".";
+	return str;
+
+
+}
+
+//std::setw(10); // define o tamanho do campo
 void PhoneBook::searchContact()
 {
 	int i = 0;
 	std::cout << "Index | First Name | Last Name  | Nickname  " << std::endl;
+
+	while (i < 8)
+	{
+		formatField(contacts[i].get_firstName());
+		formatField(contacts[i].get_lastName());
+		formatField(contacts[i].get_nickname());
+		i++;
+	}
 	while(i < 8)
 	{
-		std::cout << "First Name: " << contacts[i].get_firstName() << std::endl;
-		std::cout << "Last Name: " << contacts[i].get_lastName() << std::endl;
-		std::cout << "Nickname: " << contacts[i].get_nickname() << std::endl;
+		std::cout << i << " | ";
+		std::cout << contacts[i].get_firstName() << " | ";
+		std::cout << contacts[i].get_lastName() << " | ";
+		std::cout << contacts[i].get_nickname() << " | ";
+		std::cout << std::endl;
 		i++;
 	}
 }

@@ -5,7 +5,9 @@ CCXFLAGS = -Wall -Wextra -Werror -std=c++98 -g
 
 
 
-SRCS = phoneBook.cpp main.cpp
+SRCS = main.cpp \
+	   phoneBook.cpp \
+	   contact.cpp
 
 
 all: $(NAME)
