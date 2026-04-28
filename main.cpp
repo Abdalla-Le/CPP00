@@ -5,9 +5,35 @@
 int main()
 {
     PhoneBook pb;
+	//loop criar procurar ou sair
+	while(1)
+	{
+		std::string var;
+		int i = 0;
+		std::cout << "Do You Wanna ADD, SEARCH or EXIT?" << std::endl;
+		std::getline(std::cin, var);
+		if(var == "ADD")
+		{
+			pb.addContact();
+			i++;
+		}
+		if(var == "SEARCH")
+		{
+			std::string  index;
+			pb.searchContact();
+			std::cout << "index:" << std::endl;
+			std::getline(std::cin, index);
+			pb.showContact(index, i);
 
-    pb.addContact();      // você vai preencher 1 contato
-    pb.searchContact();   // você vai ver a tabela simples
+		}
+		if(var == "EXIT")
+		{
+			break;
+		}
+
+	}
+
+
 
     return 0;
 }

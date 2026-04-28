@@ -11,10 +11,9 @@ PhoneBook::~PhoneBook()
 }
 void PhoneBook::addContact()
 {
-	contacts[index].fillContact();
+	contacts[index % 8].fillContact();
 	index++;
-	if (index >= 8)
-		index = 0;
+
 }
 //função que corta, mas não alinha
 //.size() retorna o tamanho da string
@@ -41,6 +40,7 @@ void PhoneBook::searchContact()
 		formatField(contacts[i].get_nickname());
 		i++;
 	}
+	i= 0;
 	while(i < 8)
 	{
 		std::cout << i << " | ";
@@ -49,6 +49,20 @@ void PhoneBook::searchContact()
 		std::cout << contacts[i].get_nickname() << " | ";
 		std::cout << std::endl;
 		i++;
+	}
+}
+void PhoneBook::showContact(std::string index, int i)
+{
+	if(index[1] < ('0'+ i))
+		std::cout << "must be between (0 - qauntity_contats)" << std::endl;
+
+	else
+	{
+		std::cout << contacts[index[0] - '0'].get_firstName() << std::endl;
+		std::cout << contacts[index[0] - '0'].get_lastName() << std::endl;
+		std::cout << contacts[index[0] - '0'].get_nickname() << std::endl;
+		std::cout << contacts[index[0] - '0'].get_phoneNumber() << std::endl;
+		std::cout << contacts[index[0] - '0'].get_darkestSecret() << std::endl;
 	}
 }
 

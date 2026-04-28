@@ -16,6 +16,7 @@ public:
 
 	void addContact();
 	void searchContact();
+	void showContact(std::string index, int i);
 
 
 private:
